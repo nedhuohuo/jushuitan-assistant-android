@@ -1,0 +1,3 @@
+{
+  "install": "test -x ./gradlew && ./gradlew --version || echo 'Android Gradle project not initialized yet (planned in M2).'"
+}

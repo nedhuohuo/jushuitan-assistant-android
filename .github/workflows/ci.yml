@@ -1,0 +1,23 @@
+name: Android CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Run Gradle checks when initialized
+        run: |
+          if [ -x ./gradlew ]; then
+            ./gradlew testDebugUnitTest assembleDebug
+          else
+            echo "Gradle wrapper not initialized yet (scheduled for M2)."
+          fi
